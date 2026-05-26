@@ -1,0 +1,518 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    transition:.5s;
+}
+
+@font-face{
+    font-family:Bold;
+    src:url('../font/ComicRelief-Bold.ttf');
+}
+
+@font-face{
+    font-family:Regular;
+    src:url('../font/DigitalNumbers-Regular.ttf');
+}
+
+body{
+    overflow-x:hidden;
+    background:#F9FCFB;
+    font-family:Bold;
+}
+
+/*ШАПКА*/
+header{
+    height:150px;
+    background:#6532FB;
+    padding:0 142px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.header_logo,
+.func{
+    display:flex;
+    align-items:center;
+}
+
+.header_logo{
+    gap:10px;
+    align-items:flex-end;
+}
+
+.func{
+    gap:64px;
+}
+
+.logo{
+    width:56px;
+    height:62px;
+}
+
+.logo-dark,
+.forward_neon,
+.update_neon,
+.arrow-dark,
+.loading-dark{
+    display:none;
+}
+
+.header__logo_name{
+    color:#FBB410;
+    font-size:32px;
+}
+
+a{
+    font-family:Regular;
+    color:#FBB410;
+}
+
+.theme-text,
+.degradation{
+    color:#F9FCFB;
+    font-size:20px;
+}
+
+.degradation{
+    border:4px solid #FBB410;
+    padding:11px 17px;
+    border-radius:10px;
+}
+
+/*ПОЛЗУНОК (СМЕНА РЕЖИМА)*/
+.switch{
+    position:relative;
+    width:68px;
+    height:34px;
+}
+
+.switch input{
+    opacity:0;
+    width:0;
+    height:0;
+}
+
+.move{
+    position:absolute;
+    inset:0;
+    border-radius:25px;
+    cursor:pointer;
+    background:#F9FCFB;
+    border:4px solid #FBB410;
+}
+
+.move::before{
+    content:'';
+    position:absolute;
+    top:3px;
+    left:3px;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#6532FB;
+    transition:.8s;
+}
+
+input:checked + .move{
+    border-color:#30F248;
+}
+
+input:checked + .move::before{
+    transform:translateX(35px);
+    background:#050306;
+}
+
+/*КАРУСЕЛЬ (СЛАЙДЕР)*/
+.slider-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:80px;
+    margin-top:100px;
+    padding:0 20px;
+}
+
+.slides-wrapper{
+    width:600px;
+    height:450px;
+    overflow:hidden;
+    border-radius:20px;
+    border:10px solid #6532FB;
+    flex-shrink:0;
+    position: relative;
+}
+
+.slides-container{
+    display:flex;
+    height:100%;
+    transition: transform 0.4s ease;
+}
+
+.slide{
+    min-width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.slide img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+}
+
+.btn-icon{
+    width:28px;
+    height:28px;
+}
+
+.arrow{
+    width:30px;
+    height:70px;
+}
+
+.right{
+    transform:scaleX(-1);
+}
+
+#prevBtn,
+#nextBtn{
+    border:none;
+    background:none;
+    cursor:pointer;
+    padding:0;
+}
+
+/*ЗАГРУЗКА*/
+.loading-spinner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/*КНОПКИ*/
+button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:11px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:none;
+    font-family:inherit;
+    font-size:20px;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin:64px 20px 0;
+}
+
+.btn1{
+    border:4px solid #6532FB;
+    color:#6532FB;
+}
+
+.btn2{
+    background:#6532FB;
+    color:#F9FCFB;
+}
+
+.btn1:active, .btn2:active {
+    transform: scale(0.96);
+}
+
+/*АНИМАЦИИ*/
+.boom-overlay,
+.you_died__overlay{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+    cursor:pointer;
+}
+
+.boom-overlay{
+    background:rgba(0,0,0,.8);
+}
+
+.you_died__overlay{
+    background:black;
+}
+
+.boom-gif{
+    width:500px;
+    max-width:90%;
+}
+
+.death_gif{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/*ОШИБКИ*/
+.slide img.error{
+    display:none;
+}
+
+.slide .error-message,
+.slide p{
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    color:#6532FB;
+    font-size:20px;
+}
+
+/*РЕЖИМ ДЛЯ ПОЛУНОЧНИКОВ*/
+body:has(#themeToggle:checked){
+    background:#050306;
+}
+
+body:has(#themeToggle:checked) header{
+    background:transparent;
+    box-shadow:0 10px 20px #30F248;
+}
+
+body:has(#themeToggle:checked) .header__logo_name{
+    color:#F9FCFB;
+    text-shadow:4px 4px 10px #30F248;
+}
+
+body:has(#themeToggle:checked) a,
+body:has(#themeToggle:checked) .btn1{
+    color:#30F248;
+}
+
+body:has(#themeToggle:checked) .degradation,
+body:has(#themeToggle:checked) .btn1{
+    border-color:#30F248;
+}
+
+body:has(#themeToggle:checked) .btn2{
+    background:#30F248;
+}
+
+body:has(#themeToggle:checked) .slides-wrapper{ 
+    border-color:#F9FCFB;
+    box-shadow:0 4px 30px 5px #30F248;
+}
+
+body:has(#themeToggle:checked) .logo-default,
+body:has(#themeToggle:checked) .forward_default,
+body:has(#themeToggle:checked) .update_default,
+body:has(#themeToggle:checked) .arrow-light,
+body:has(#themeToggle:checked) .loading-light{
+    display:none;
+}
+
+body:has(#themeToggle:checked) .logo-dark,
+body:has(#themeToggle:checked) .forward_neon,
+body:has(#themeToggle:checked) .update_neon,
+body:has(#themeToggle:checked) .arrow-dark,
+body:has(#themeToggle:checked) .loading-dark{
+    display:block;
+}
+
+
+/*НОУТБУК*/
+@media (max-width:1024px){
+
+    .header__logo_name{
+        font-size:28px;
+    }
+
+    .theme-text,
+    .degradation,
+    button,
+    .slide p{
+        font-size:18px;
+    }
+
+    header{
+        padding:0 60px;
+    }
+
+    .func{
+        gap:30px;
+    }
+
+    .slider-container{
+        gap:40px;
+    }
+
+    .slides-wrapper{
+        width:500px;
+        height:380px;
+    }
+
+    .loading-animation {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/*ПЛАНШЕТ*/
+@media (max-width:768px){
+
+    .header__logo_name{
+        font-size:24px;
+    }
+
+    .theme-text,
+    .degradation,
+    button,
+    .slide p{
+        font-size:16px;
+    }
+
+    header{
+        height:auto;
+        padding:20px;
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .func{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:20px;
+    }
+
+    .slider-container{
+        gap:15px;
+        margin-top:50px;
+    }
+
+    .slides-wrapper{
+        width:100%;
+        max-width:420px;
+        height:320px;
+    }
+
+    .buttons{
+        flex-wrap:wrap;
+    }
+
+    .arrow{
+        width:26px;
+        height:60px;
+    }
+
+    .loading-animation {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/*ТЕЛЕФОН*/
+@media (max-width:390px){
+
+    .header__logo_name{
+        font-size:20px;
+    }
+
+    .theme-text,
+    .degradation,
+    button,
+    .slide p{
+        font-size:14px;
+    }
+
+    header{
+        padding:15px;
+    }
+
+    .header_logo{
+        flex-direction:column;
+        align-items:center;
+        text-align:center;
+    }
+
+    .func{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .slider-container{
+        gap:10px;
+        margin-top:30px;
+    }
+
+    .slides-wrapper{
+        width:100%;
+        max-width:300px;
+        height:220px;
+        border-width:6px;
+    }
+
+    #prevBtn,
+    #nextBtn{
+        padding:5px;
+    }
+
+    .buttons{
+        flex-direction:column;
+        align-items:center;
+        gap:15px;
+        margin-top:40px;
+    }
+
+    button{
+        width:100%;
+        max-width:320px;
+        padding:10px;
+    }
+
+    .arrow{
+        width:22px;
+        height:50px;
+    }
+
+    .you_died__overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .death_gif {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(90deg);
+        width: 100vh;
+        height: 100vw;
+        object-fit: cover;
+    }
+
+    .loading-animation {
+        width: 50px;
+        height: 50px;
+    }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>memo-machine-3000</title>
+    <link rel="shortcut icon" href="img/logo_neon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header_logo">
+            <img class="logo logo-default" src="img/logo.svg" alt="логотип">
+            <img class="logo logo-dark" src="img/logo_neon.svg" alt="логотип неон">
+            <p class="header__logo_name">
+                Мемо-Машина <a>3000</a>
+            </p>
+        </div>
+        <div class="func">
+            <p class="theme-text">Режим для полуночников →</p>
+            <label class="switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="move"></span>
+            </label>
+            <p class="degradation">
+                Деградация: <a><span id="degradationValue">0</span>%</a>
+            </p>
+        </div>
+    </header>
+    <main>
+        <!--КАРУСЕЛЬ-->
+        <div class="slider-container">
+            <button id="prevBtn">
+                <img class="arrow arrow-light" src="img/arrow.svg" alt="назад">
+                <img class="arrow arrow-dark" src="img/arrow_neon.svg" alt="назад">
+            </button>
+            <div class="slides-wrapper">
+                <div class="slides-container" id="slidesContainer">
+                    <div class="loading-spinner" id="loadingSpinner">
+                        <img class="loading-animation loading-light" src="media/gif/loading.gif" alt="Загрузка мемов">
+                        <img class="loading-animation loading-dark" src="media/gif/loading_neon.gif" alt="Загрузка мемов неон">
+                    </div>
+                </div>
+            </div>
+            <button id="nextBtn">
+                <img class="arrow right arrow-light" src="img/arrow.svg" alt="вперёд">
+                <img class="arrow right arrow-dark" src="img/arrow_neon.svg" alt="вперёд">
+            </button>
+        </div>
+        <!--ВЗРЫВ-->
+        <div id="boomOverlay" class="boom-overlay" style="display: none;">
+            <img id="boomGif" class="boom-gif" src="media/gif/boom.gif" alt="ВЗРЫВ!">
+            <audio id="boomSound" src="media/sound/boom-sound.mp3" preload="auto"></audio>
+        </div>
+        <!--СМЕРТЬ-->
+        <div id="youDiedOverlay" class="you_died__overlay" style="display: none;">
+            <img class="death_gif" src="media/gif/death.gif" alt="YOU DIED">
+            <audio id="deathSound" src="media/sound/you_died-sound.mp3" preload="auto"></audio>
+        </div>
+        <!--ФУНКЦИОНАЛ-->
+        <div class="buttons">
+            <button class="btn1" id="shareBtn">
+                <img src="img/forward.svg" alt="Поделиться" class="btn-icon forward_default">
+                <img src="img/forward_neon.svg" alt="Поделиться неон" class="btn-icon forward_neon">
+                Поделиться с мамой
+            </button>
+
+            <button class="btn2" id="complainBtn">
+                <img src="img/boom.svg" alt="Пожаловаться" class="btn-icon">
+                Пожаловаться на баян
+            </button>
+
+            <button id="updateBtn" class="btn1">
+                <img src="img/update.svg" alt="Перезагрузить" class="btn-icon update_default">
+                <img src="img/update_neon.svg" alt="Перезагрузить неон" class="btn-icon update_neon">
+                Обновить
+            </button>
+        </div>
+    </main>
+    <script src="js/script.js"></script>
+</body>
+</html>
